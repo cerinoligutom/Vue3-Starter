@@ -85,6 +85,8 @@ pnpm build
 pnpm lint
 ```
 
+This fixes what it can. Use `pnpm lint:check` to only report problems, which is what CI runs.
+
 ## Contributing
 
 If something is unclear, confusing, or needs to be refactored, please let me know. Pull requests are always welcome but do consider the opinionated nature of this project. Please open an issue before submitting a pull request.
