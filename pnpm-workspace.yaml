@@ -1,0 +1,5 @@
+# pnpm reads its settings from here since v11, not from package.json or .npmrc.
+
+# Which dependencies may run install scripts. pnpm fails the install on any that aren't listed.
+allowBuilds:
+  vue-demi: false # Only needed to switch to Vue 2, the default is Vue 3

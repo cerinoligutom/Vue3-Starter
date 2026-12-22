@@ -1,35 +1,23 @@
 <template>
   <div class="flex items-center">
-    <input v-model="modelValue" type="checkbox" v-bind="$attrs" />
-    <label class="ml-2 block text-sm">
+    <input :id="id ?? fallbackId" v-model="modelValue" type="checkbox" v-bind="$attrs" />
+    <label :for="id ?? fallbackId" class="ml-2 block text-sm">
       <slot>{{ label }}</slot>
     </label>
   </div>
 </template>
 
-<script lang="ts">
-// https://vuejs.org/api/sfc-script-setup.html#usage-alongside-normal-script
-
-// declare additional options
-export default {
-  inheritAttrs: false,
-};
-</script>
-
 <script lang="ts" setup>
-import { useVModel } from '@vueuse/core';
+import { useId } from 'vue';
+
+defineOptions({ inheritAttrs: false });
 
 interface IProps {
-  modelValue: boolean;
   label: string;
+  id?: string;
 }
-const props = defineProps<IProps>();
+defineProps<IProps>();
 
-const emit = defineEmits<IEmits>();
-interface IEmits {
-  (e: 'update:modelValue', modelValue: string): void;
-}
-const modelValue = useVModel(props, 'modelValue', emit);
+const modelValue = defineModel<boolean>({ required: true });
+const fallbackId = useId();
 </script>
-
-<style lang="postcss" scoped></style>

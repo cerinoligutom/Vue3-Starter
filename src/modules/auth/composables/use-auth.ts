@@ -10,10 +10,10 @@ export function useAuth() {
     return cookies.get(cookieName) !== undefined;
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- `password` is for the request below
   async function login(email: string, password: string) {
     // TODO: Implement login
     // Do auth request with your API
-    console.info({ email, password });
 
     cookies.set(cookieName, email, {
       maxAge: 60 * 60 * 24 * 7, // 1 week,

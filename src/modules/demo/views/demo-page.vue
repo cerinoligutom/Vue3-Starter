@@ -1,12 +1,12 @@
 <template>
   <div class="flex h-full items-center justify-center">
-    <div class="grid gap-y-spacer rounded bg-surface p-spacer shadow-lg">
+    <div class="grid gap-y-spacer rounded-sm bg-surface p-spacer shadow-lg">
       <h1>
         {{ $t('hello') }},
         <span class="text-brand-accent underline">{{ email }}</span>
       </h1>
 
-      <div class="flex flex-col rounded bg-background p-spacer text-on-background">
+      <div class="flex flex-col rounded-sm bg-background p-spacer text-on-background">
         <div>Environment:</div>
         <pre>{{ environment }}</pre>
       </div>

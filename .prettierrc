@@ -9,5 +9,5 @@
   "useTabs": false,
 
   "plugins": ["prettier-plugin-tailwindcss"],
-  "tailwind": {}
+  "tailwindStylesheet": "./src/assets/styles/global.css"
 }

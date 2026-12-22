@@ -1,11 +1,17 @@
-@tailwind base;
-@tailwind components;
+@import 'tailwindcss';
 
-@layer components {
-  .has-error {
-    @apply border-red-500;
-    @apply focus:ring focus:ring-red-400;
+/* https://github.com/tailwindlabs/tailwindcss-forms */
+@plugin '@tailwindcss/forms';
+
+@layer base {
+  /* Tailwind v4 uses the default cursor on buttons. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-@tailwind utilities;
+@utility has-error {
+  @apply border-red-500;
+  @apply focus:ring-3 focus:ring-red-400;
+}

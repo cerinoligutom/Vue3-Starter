@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-full w-full items-center justify-center">
+  <div class="flex size-full items-center justify-center">
     <LoginForm />
   </div>
 </template>

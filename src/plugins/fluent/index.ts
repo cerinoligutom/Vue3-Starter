@@ -1,5 +1,4 @@
 import type { App } from 'vue';
-import 'intl-pluralrules'; // Polyfill: https://www.npmjs.com/package/intl-pluralrules#Polyfill
 import { createFluentVue } from 'fluent-vue';
 import { enFluentBundle } from './en-bundle';
 import { filFluentBundle } from './fil-bundle';
