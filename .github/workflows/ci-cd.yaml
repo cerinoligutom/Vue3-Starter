@@ -38,6 +38,9 @@ jobs:
       - name: Run linter
         run: pnpm lint:check
 
+      - name: Run unit tests
+        run: pnpm test:unit --run
+
       - name: Build project
         run: pnpm build
 

@@ -11,6 +11,7 @@ A boilerplate for Vue3 + TS + Vite SPAs.
 - Form Validation w/ Vuelidate
 - Icons w/ Iconify
 - Hooks w/ Husky
+- Unit Tests w/ Vitest
 - ESLint + Prettier
 - Group by Feature folder structure
 - Localization w/ [Fluent](https://projectfluent.org/)
@@ -78,6 +79,14 @@ pnpm dev
 ```sh
 pnpm build
 ```
+
+### Run Unit Tests with [Vitest](https://vitest.dev/)
+
+```sh
+pnpm test:unit
+```
+
+Tests live in a `__tests__` folder next to the code they cover.
 
 ### Lint with [ESLint](https://eslint.org/)
 

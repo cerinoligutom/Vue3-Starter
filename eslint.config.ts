@@ -1,4 +1,5 @@
 import js from '@eslint/js';
+import pluginVitest from '@vitest/eslint-plugin';
 import { defineConfigWithVueTs, vueTsConfigs } from '@vue/eslint-config-typescript';
 import pluginPrettierRecommended from 'eslint-plugin-prettier/recommended';
 import pluginTailwindcss from 'eslint-plugin-tailwindcss';
@@ -52,6 +53,11 @@ export default defineConfigWithVueTs(
         },
       ],
     },
+  },
+
+  {
+    ...pluginVitest.configs.recommended,
+    files: ['src/**/__tests__/*'],
   },
 
   pluginPrettierRecommended,
