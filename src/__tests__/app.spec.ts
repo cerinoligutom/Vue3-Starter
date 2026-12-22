@@ -61,6 +61,31 @@ describe('App', () => {
     });
   });
 
+  describe('when the page does not exist', () => {
+    it.each(['/nope', '/demo/nope'])('says so on %s', async (path) => {
+      await visit(path);
+
+      expect(window.location.pathname).toBe(path);
+      expect(document.querySelector('h1')?.textContent).toBe('Page not found');
+    });
+
+    it('links back to the login page', async () => {
+      await visit('/nope');
+      document.querySelector('a')?.click();
+
+      await vi.waitFor(() => expect(window.location.pathname).toBe('/login'));
+    });
+
+    it('uses the saved language and theme', async () => {
+      localStorage.setItem('lang', 'fil');
+      localStorage.setItem('theme', 'dark');
+      await visit('/nope');
+
+      expect(document.querySelector('h1')?.textContent).toBe('Hindi nahanap ang pahina');
+      expect(document.documentElement.className).toBe('dark-theme');
+    });
+  });
+
   it('restores the language', async () => {
     await visit('/login');
     expect(document.body.textContent).toContain('Remember me');

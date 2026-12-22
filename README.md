@@ -24,6 +24,7 @@ A boilerplate for Vue3 + TS + Vite SPAs.
 - Layouts
 - Theme Switcher
 - Router Nav Guard
+- 404 Page
 - Environment Variables
 - Language Switcher
 
