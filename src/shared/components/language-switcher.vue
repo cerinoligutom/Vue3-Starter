@@ -20,9 +20,11 @@ const toFilipino = () => {
 };
 </script>
 
-<style lang="postcss" scoped>
+<style scoped>
+@reference '@/assets/styles/global.css';
+
 button {
-  @apply rounded border border-brand-main px-spacer;
+  @apply rounded-sm border border-brand-main px-spacer;
   @apply hover:bg-brand-main hover:text-on-brand-main;
 }
 </style>

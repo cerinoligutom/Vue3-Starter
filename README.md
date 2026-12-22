@@ -7,7 +7,7 @@ A boilerplate for Vue3 + TS + Vite SPAs.
 - Vue3 + Vite + TypeScript
 - Vue Router
 - VueUse
-- TailwindCSS v3 w/ Tailwind Config Viewer
+- TailwindCSS v4
 - Form Validation w/ Vuelidate
 - Icons w/ Iconify
 - Hooks w/ Husky
@@ -28,24 +28,40 @@ A boilerplate for Vue3 + TS + Vite SPAs.
 
 ## Recommended IDE Setup
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.vscode-typescript-vue-plugin).
+[VSCode](https://code.visualstudio.com/) + the extensions this workspace recommends:
+
+- [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur)
+- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+- [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+- [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
 
 ## Type Support for `.vue` Imports in TS
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need the [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) extension to make the TypeScript language service aware of `.vue` types.
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
+## Theming
 
-1. Disable the built-in TypeScript Extension
-   1. Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-   2. Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
+Colors and other design tokens live in [`src/assets/styles/themes`](./src/assets/styles/themes). Every variable inside an `@theme` block gets its own utilities, so `--color-brand-main` gives you `bg-brand-main`, `text-brand-main/50`, and so on.
+
+To use `@apply` in an SFC, reference the stylesheet and leave out the `lang` attribute, otherwise Tailwind won't process the block:
+
+```vue
+<style scoped>
+@reference '@/assets/styles/global.css';
+
+button {
+  @apply bg-brand-main;
+}
+</style>
+```
 
 ## Customize configuration
 
-See [Vite Configuration Reference](https://vitejs.dev/config/).
+See [Vite Configuration Reference](https://vite.dev/config/).
 
 ## Project Setup
+
+Requires [pnpm](https://pnpm.io/installation) and Node.js 22.22.2+, 24.15+, or 26+.
 
 ```sh
 pnpm install
@@ -67,12 +83,6 @@ pnpm build
 
 ```sh
 pnpm lint
-```
-
-### View Tailwind Config
-
-```sh
-pnpm tailwind-config-viewer
 ```
 
 ## Contributing

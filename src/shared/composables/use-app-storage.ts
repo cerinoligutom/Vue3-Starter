@@ -1,4 +1,5 @@
-import { useStorage, type MaybeRefOrGetter, type StorageLike, type UseStorageOptions, type RemovableRef } from '@vueuse/core';
+import { useStorage, type StorageLike, type UseStorageOptions, type RemovableRef } from '@vueuse/core';
+import type { MaybeRefOrGetter } from 'vue';
 
 const DEFAULT_PREFIX = 'v-app:';
 

@@ -7,29 +7,13 @@
   </div>
 </template>
 
-<script lang="ts">
-// https://vuejs.org/api/sfc-script-setup.html#usage-alongside-normal-script
-
-// declare additional options
-export default {
-  inheritAttrs: false,
-};
-</script>
-
 <script lang="ts" setup>
-import { useVModel } from '@vueuse/core';
+defineOptions({ inheritAttrs: false });
 
 interface IProps {
-  modelValue: boolean;
   label: string;
 }
-const props = defineProps<IProps>();
+defineProps<IProps>();
 
-const emit = defineEmits<IEmits>();
-interface IEmits {
-  (e: 'update:modelValue', modelValue: string): void;
-}
-const modelValue = useVModel(props, 'modelValue', emit);
+const modelValue = defineModel<boolean>({ required: true });
 </script>
-
-<style lang="postcss" scoped></style>

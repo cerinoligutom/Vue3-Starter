@@ -20,5 +20,3 @@ const theme = useColorMode({
   storageKey: 'theme',
 });
 </script>
-
-<style lang="postcss" scoped></style>
