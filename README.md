@@ -8,7 +8,7 @@ A boilerplate for Vue3 + TS + Vite SPAs.
 - Vue Router
 - VueUse
 - TailwindCSS v4
-- Form Validation w/ Vuelidate
+- Form Validation w/ [Regle](https://reglejs.dev/)
 - Icons w/ Iconify
 - Hooks w/ Husky
 - Unit Tests w/ Vitest

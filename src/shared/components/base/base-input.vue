@@ -7,14 +7,14 @@
 </template>
 
 <script lang="ts" setup>
-import { useId, type Ref } from 'vue';
+import { useId } from 'vue';
 
 defineOptions({ inheritAttrs: false });
 
 interface IProps {
   label: string;
   id?: string;
-  error?: string | Ref<string>;
+  error?: string;
 }
 defineProps<IProps>();
 

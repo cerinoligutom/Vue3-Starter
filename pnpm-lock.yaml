@@ -180,12 +180,12 @@ importers:
       '@iconify/vue':
         specifier: ^5.0.6
         version: 5.0.6(vue@3.5.48(typescript@6.0.3))
-      '@vuelidate/core':
-        specifier: ^2.0.3
-        version: 2.0.3(vue@3.5.48(typescript@6.0.3))
-      '@vuelidate/validators':
-        specifier: ^2.0.4
-        version: 2.0.4(vue@3.5.48(typescript@6.0.3))
+      '@regle/core':
+        specifier: ^1.30.2
+        version: 1.30.2(vue@3.5.48(typescript@6.0.3))
+      '@regle/rules':
+        specifier: ^1.30.2
+        version: 1.30.2(vue@3.5.48(typescript@6.0.3))
       '@vueuse/components':
         specifier: ^15.1.0
         version: 15.1.0(vue@3.5.48(typescript@6.0.3))
@@ -589,6 +589,18 @@ packages:
     resolution: { integrity: sha512-SEeaJLb3qBNF/OaXnaR1NmmBbFYk1zC0ZH/52fATcRPLFg/p791YrcyFFy44Bo9sLaGuSuLp5Q6axbb/O+v/RA== }
     engines: { node: ^14.18.0 || >=16.0.0 }
 
+  '@regle/core@1.30.2':
+    resolution: { integrity: sha512-/z0byX7WTFE9prkhGdqJijGwwuJlqphBdtByrzYq272dF4ktBauAbZ3rV7Bpg4v4TlWVW/jeBBfcAXpD47vq9w== }
+    peerDependencies:
+      pinia: '>=2.2.5'
+      vue: '>=3.5.0'
+    peerDependenciesMeta:
+      pinia:
+        optional: true
+
+  '@regle/rules@1.30.2':
+    resolution: { integrity: sha512-2zwjHvg+252oY/TrnOcElhfpJ9gW1mfVNFxYKm+XFsgbA1tAvwZc3D5/t4AvId7PwX2w3+V2AZ/yj5iLS8TRXQ== }
+
   '@rolldown/binding-android-arm-eabi@1.5.1':
     resolution: { integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ== }
     engines: { node: ^20.19.0 || >=22.12.0 }
@@ -701,6 +713,9 @@ packages:
     peerDependenciesMeta:
       rollup:
         optional: true
+
+  '@standard-schema/spec@1.1.0':
+    resolution: { integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w== }
 
   '@tailwindcss/forms@0.5.11':
     resolution: { integrity: sha512-h9wegbZDPurxG22xZSoWtdzc41/OlNEUQERNqI/0fOwa2aVlWGu7C35E/x6LDyD3lgtztFSSjKZyuVM0hxhbgA== }
@@ -1054,24 +1069,6 @@ packages:
       typescript:
         optional: true
       vue:
-        optional: true
-
-  '@vuelidate/core@2.0.3':
-    resolution: { integrity: sha512-AN6l7KF7+mEfyWG0doT96z+47ljwPpZfi9/JrNMkOGLFv27XVZvKzRLXlmDPQjPl/wOB1GNnHuc54jlCLRNqGA== }
-    peerDependencies:
-      '@vue/composition-api': ^1.0.0-rc.1
-      vue: ^2.0.0 || >=3.0.0
-    peerDependenciesMeta:
-      '@vue/composition-api':
-        optional: true
-
-  '@vuelidate/validators@2.0.4':
-    resolution: { integrity: sha512-odTxtUZ2JpwwiQ10t0QWYJkkYrfd0SyFYhdHH44QQ1jDatlZgTh/KRzrWVmn/ib9Gq7H4hFD4e8ahoo5YlUlDw== }
-    peerDependencies:
-      '@vue/composition-api': ^1.0.0-rc.1
-      vue: ^2.0.0 || >=3.0.0
-    peerDependenciesMeta:
-      '@vue/composition-api':
         optional: true
 
   '@vueuse/components@15.1.0':
@@ -2028,6 +2025,10 @@ packages:
     resolution: { integrity: sha512-U+/AXT6LWsxnj2vz9HeUuPWBNgdWxjyIEjEPdbJARC9txmgPzo2VEdqnFo4hHaNyMPtycyVJrSaQYeQv/PoyyA== }
     engines: { node: ^14.18.0 || >=16.0.0 }
 
+  tagged-tag@1.0.0:
+    resolution: { integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng== }
+    engines: { node: '>=20' }
+
   tailwind-api-utils@1.0.3:
     resolution: { integrity: sha512-KpzUHkH1ug1sq4394SLJX38ZtpeTiqQ1RVyFTTSY2XuHsNSTWUkRo108KmyyrMWdDbQrLYkSHaNKj/a3bmA4sQ== }
     peerDependencies:
@@ -2080,6 +2081,10 @@ packages:
   type-check@0.4.0:
     resolution: { integrity: sha512-XleUoc9uwGXqjWwXaUTZAmzMcFZ5858QA2vvx1Ur5xIcixXIP+8LnFDgRplU30us6teqdlskFfu+ae4K79Ooew== }
     engines: { node: '>= 0.8.0' }
+
+  type-fest@5.10.0:
+    resolution: { integrity: sha512-NoSdpq/WEiAg5sjmBkmV/hfxv6HJH4NqPNrqjtSO5CwRmpsDfaf4begxW34KdJykH/l1yHtwBWQkCRdoXO8mPA== }
+    engines: { node: '>=20' }
 
   typescript-eslint@8.77.0:
     resolution: { integrity: sha512-OgpdWVYhYBTY3CTyfe6Wluttp/IMRrwh3SYrn8LUVhBxOfIK/1Jcdu000NXJnEhamyzYF8qCu20VOhXAiEXhng== }
@@ -2273,17 +2278,6 @@ packages:
 
   vue-component-type-helpers@3.4.4:
     resolution: { integrity: sha512-+UnAbTiMIaUl9WftpaJo9AcoZFinI6WDFH095S/CaSlbcP/fuPtKWEfk3V62CiK07m/hz5ZwT+5GA2cn95Yn7g== }
-
-  vue-demi@0.13.11:
-    resolution: { integrity: sha512-IR8HoEEGM65YY3ZJYAjMlKygDQn25D5ajNFNoKh9RSDMQtlzCxtfQjdQgv9jjK+m3377SsJXY8ysq8kLCZL25A== }
-    engines: { node: '>=12' }
-    hasBin: true
-    peerDependencies:
-      '@vue/composition-api': ^1.0.0-rc.1
-      vue: ^3.0.0-0 || ^2.6.0
-    peerDependenciesMeta:
-      '@vue/composition-api':
-        optional: true
 
   vue-demi@0.14.10:
     resolution: { integrity: sha512-nMZBOwuzabUO0nLgIcc6rycZEebF6eeUfaiQx9+WSk8e29IbLvPU9feI6tqW4kTo3hvoYAJkMh8n8D0fuISphg== }
@@ -2705,6 +2699,21 @@ snapshots:
 
   '@pkgr/core@0.3.6': {}
 
+  '@regle/core@1.30.2(vue@3.5.48(typescript@6.0.3))':
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      '@vue/devtools-api': 8.2.1
+      type-fest: 5.10.0
+      vue: 3.5.48(typescript@6.0.3)
+
+  '@regle/rules@1.30.2(vue@3.5.48(typescript@6.0.3))':
+    dependencies:
+      '@regle/core': 1.30.2(vue@3.5.48(typescript@6.0.3))
+      type-fest: 5.10.0
+    transitivePeerDependencies:
+      - pinia
+      - vue
+
   '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true
 
@@ -2762,6 +2771,8 @@ snapshots:
       '@types/estree': 1.0.11
       estree-walker: 2.0.2
       picomatch: 4.0.7
+
+  '@standard-schema/spec@1.1.0': {}
 
   '@tailwindcss/forms@0.5.11(tailwindcss@4.3.5)':
     dependencies:
@@ -3175,16 +3186,6 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
       vue: 3.5.48(typescript@6.0.3)
-
-  '@vuelidate/core@2.0.3(vue@3.5.48(typescript@6.0.3))':
-    dependencies:
-      vue: 3.5.48(typescript@6.0.3)
-      vue-demi: 0.13.11(vue@3.5.48(typescript@6.0.3))
-
-  '@vuelidate/validators@2.0.4(vue@3.5.48(typescript@6.0.3))':
-    dependencies:
-      vue: 3.5.48(typescript@6.0.3)
-      vue-demi: 0.13.11(vue@3.5.48(typescript@6.0.3))
 
   '@vueuse/components@15.1.0(vue@3.5.48(typescript@6.0.3))':
     dependencies:
@@ -3988,6 +3989,8 @@ snapshots:
       '@dual-bundle/import-meta-resolve': 4.2.1
       '@pkgr/core': 0.3.6
 
+  tagged-tag@1.0.0: {}
+
   tailwind-api-utils@1.0.3(tailwindcss@4.3.5):
     dependencies:
       enhanced-resolve: 5.27.3
@@ -4033,6 +4036,10 @@ snapshots:
   type-check@0.4.0:
     dependencies:
       prelude-ls: 1.2.1
+
+  type-fest@5.10.0:
+    dependencies:
+      tagged-tag: 1.0.0
 
   typescript-eslint@8.77.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3):
     dependencies:
@@ -4154,10 +4161,6 @@ snapshots:
   vscode-uri@3.2.0: {}
 
   vue-component-type-helpers@3.4.4: {}
-
-  vue-demi@0.13.11(vue@3.5.48(typescript@6.0.3)):
-    dependencies:
-      vue: 3.5.48(typescript@6.0.3)
 
   vue-demi@0.14.10(vue@3.5.48(typescript@6.0.3)):
     dependencies:

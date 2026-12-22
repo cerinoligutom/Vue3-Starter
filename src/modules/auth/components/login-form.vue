@@ -3,12 +3,12 @@
     <h2 class="text-center text-2xl text-brand-main">Vue3 Starter</h2>
 
     <form class="grid gap-y-spacer" @submit.prevent="tryLogin()">
-      <BaseInput v-model="form.email" label="Email" type="text" :error="v$.email.$errors[0]?.$message" />
-      <BaseInput v-model="form.password" label="Password" type="password" :error="v$.password.$errors[0]?.$message" />
+      <BaseInput v-model="form.email" label="Email" type="text" :error="r$.email.$errors[0]" />
+      <BaseInput v-model="form.password" label="Password" type="password" :error="r$.password.$errors[0]" />
 
       <BaseCheckbox v-model="form.remember" :label="$t('remember-me')" />
 
-      <BaseButton :disabled="isSubmitting || v$.$invalid" type="submit">{{ $t('login') }}</BaseButton>
+      <BaseButton :disabled="isSubmitting || r$.$error" type="submit">{{ $t('login') }}</BaseButton>
     </form>
 
     <div class="flex items-center justify-end">
@@ -27,8 +27,8 @@ import { useRouter } from 'vue-router';
 import { RouteName } from '@/shared/constants/route-name';
 import { useAuth } from '../composables/use-auth';
 
-import useVuelidate from '@vuelidate/core';
-import { required, email, minLength } from '@vuelidate/validators';
+import { useRegle } from '@regle/core';
+import { required, email, minLength } from '@regle/rules';
 import { useAppStorage } from '@/shared/composables/use-app-storage';
 
 interface ILoginForm {
@@ -48,18 +48,21 @@ const form = reactive<ILoginForm>({
   remember: !!emailStorage.value,
 });
 
-const rules = {
-  email: { required, email },
-  password: { required, minLength: minLength(8) },
-};
-
-const v$ = useVuelidate(rules, form, { $lazy: true });
+const { r$ } = useRegle(
+  form,
+  {
+    email: { required, email },
+    password: { required, minLength: minLength(8) },
+  },
+  // Only show errors once the form has been submitted, then keep them updated.
+  { autoDirty: false },
+);
 
 async function tryLogin() {
   isSubmitting.value = true;
-  const isValid = await v$.value.$validate();
+  const { valid } = await r$.$validate();
 
-  if (!isValid) {
+  if (!valid) {
     isSubmitting.value = false;
     return;
   }
